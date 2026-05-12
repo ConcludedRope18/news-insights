@@ -1,0 +1,16 @@
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+streamlit
+python-dotenv
+google-api-python-client
+youtube-transcript-api
+bertopic
+sentence-transformers
+transformers
+torch
+plotly
+isodate
+tensorflow

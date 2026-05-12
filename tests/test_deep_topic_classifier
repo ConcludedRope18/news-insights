@@ -1,0 +1,30 @@
+from pathlib import Path
+import sys
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SRC_PATH = PROJECT_ROOT / "src"
+sys.path.insert(0, str(SRC_PATH))
+
+
+from deep_classifier_service import predict_texts_deep
+
+
+examples = [
+    "The president announced a new government reform after parliament debate.",
+    "Stock markets rose today after new inflation data was released.",
+    "Scientists discovered a new method for improving battery technology.",
+    "The football team won the championship after a dramatic final match.",
+    "Doctors warn about a new health risk linked to poor sleep.",
+    "A new movie broke box office records during its opening weekend.",
+    "Police arrested three suspects after a robbery investigation.",
+]
+
+
+results = predict_texts_deep(examples)
+
+for result in results:
+    print("=" * 80)
+    print("Text:", result["text"])
+    print("Predicted category:", result["predicted_category"])
+    print("Confidence:", round(result["confidence"], 3))
